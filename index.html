@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Send to Telegram</title>
+</head>
+<style>
+   
+   button:hover{
+    background: rgb(45, 143, 54);
+   }
+</style>
+<body>
+
+<h2 class="hew">ចំណងដៃអាពាពិពារណ៍</h2>
+<h3>Devit&Neang</h3>
+
+<form id="telegramForm">
+    <input type="text" id="name" placeholder="Custome Name" required><br><br>
+    <input type="text" id="phone" placeholder="Telegram: " required><br><br>
+    <textarea id="price" placeholder="Cash /ABA"  required></textarea><br><br>
+    <button type="submit">Send</button>
+</form>
+
+<script>
+document.getElementById("telegramForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const botToken = "8143711148:AAFEzTbbJeCWSLo8lDhoPmmGH-vU7o7O5II";
+    const chatId = "-5236137480";
+
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const price = document.getElementById("price").value;
+
+    const text = `
+ចំណងដៃអាពាពិពារណ៍
+Devit & Sokneang
+Date:02/05/2030 
+
+Name Customer: ${name}
+Telegram Customer: ${phone}
+ចំណងដៃ: ${price}$
+    `;
+    const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
+
+    fetch(url, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            chat_id: chatId,
+            text: text
+        })
+    })
+    .then(res => {
+        alert("Message sent to Telegram!");
+        document.getElementById("telegramForm").reset();
+    })
+    .catch(err => {
+        alert("Error sending message");
+        console.error(err);
+    });
+});
+</script>
+
+</body>
+</html>
